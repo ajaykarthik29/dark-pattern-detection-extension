@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Analyzer</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', Arial;
+    width: 300px;
+    padding: 15px;
+    background: #1e1e2f;
+    color: #fff;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .card {
+    background: #2a2a40;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  .label {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  .bar {
+    height: 8px;
+    border-radius: 5px;
+    background: #444;
+    margin-bottom: 10px;
+  }
+
+  .fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.5s ease;
+  }
+
+  .urgency { background: #ff9800; }
+  .scarcity { background: #ff5252; }
+  .pressure { background: #2196f3; }
+
+  .risk {
+    text-align: center;
+    font-weight: bold;
+    padding: 8px;
+    border-radius: 6px;
+    margin-top: 10px;
+  }
+
+  .high { background: #ff5252; }
+  .medium { background: #ffb300; }
+  .low { background: #4caf50; }
+
+  .circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#4caf50 0%, #444 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .warnings {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #ff5252;
+  }
+
+</style>
+</head>
+
+<body>
+
+<h2>🔍 Smart Analyzer</h2>
+
+<div class="card">
+
+  <div class="label">🔥 Urgency</div>
+  <div class="bar"><div id="urgencyBar" class="fill urgency"></div></div>
+
+  <div class="label">⚠ Scarcity</div>
+  <div class="bar"><div id="scarcityBar" class="fill scarcity"></div></div>
+
+  <div class="label">📢 Pressure</div>
+  <div class="bar"><div id="pressureBar" class="fill pressure"></div></div>
+
+</div>
+
+<div class="card">
+
+  <div id="riskBox" class="risk">Risk: -</div>
+
+  <div class="circle" id="trustCircle">0%</div>
+
+</div>
+
+<div class="card warnings" id="warnings"></div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>
